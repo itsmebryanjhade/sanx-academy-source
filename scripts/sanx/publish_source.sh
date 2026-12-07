@@ -5,7 +5,8 @@
 #   bash scripts/sanx/publish_source.sh
 set -euo pipefail
 PUBLIC=${SANX_PUBLIC_REPO:-https://github.com/itsmebryanjhade/sanx-academy-source.git}
-EXCLUDE=(docs/sanx CLAUDE.md CURRICULUM.md PRODUCT.md REDESIGN_PLAN.md .impeccable)
+# .github/workflows: LearnHouse CI, not needed to build or run; it would start failing jobs there
+EXCLUDE=(docs/sanx CLAUDE.md CURRICULUM.md PRODUCT.md REDESIGN_PLAN.md .impeccable .github/workflows)
 cd "$(git rev-parse --show-toplevel)"
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "Commit your changes first: the public copy must match what runs."; exit 1; }
 rev=$(git rev-parse --short HEAD)
