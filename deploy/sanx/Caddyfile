@@ -1,0 +1,5 @@
+# SanX: HTTPS for the academy (Caddy gets and renews the Let's Encrypt certificate itself).
+academy.sanx.dev {
+	encode zstd gzip
+	reverse_proxy academy:80
+}

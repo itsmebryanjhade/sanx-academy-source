@@ -1,0 +1,23 @@
+# SanX: production on one server (Oracle Cloud Always Free, Tokyo). The database (Supabase), Redis (Upstash)
+# and video storage (Cloudflare R2) are external; this runs the app image and Caddy for HTTPS.
+# From this folder:  docker compose up -d --build     (settings in ./.env, see production.env.example)
+services:
+  academy:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    env_file: .env
+    restart: unless-stopped
+    expose: ["80"]
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [academy]
+volumes:
+  caddy_data: {}
+  caddy_config: {}

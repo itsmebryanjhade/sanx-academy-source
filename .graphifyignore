@@ -1,0 +1,25 @@
+# Keep the SanX Academy code graph focused on source code (graphify also reads .gitignore).
+node_modules/
+.venv/
+.next/
+.turbo/
+dist/
+build/
+coverage/
+.logs/
+graphify-out/
+.impeccable/
+# Translations: 22 languages x ~30k lines of UI strings; English stays searchable with grep.
+apps/web/locales/
+apps/api/src/services/email/nudge_translations/
+# Binary and generated assets
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.webp
+**/*.svg
+**/*.ico
+**/*.mp4
+**/*.lock
+bun.lock
+**/*.min.js

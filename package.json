@@ -1,0 +1,7 @@
+{
+  "name": "sanx-academy",
+  "private": true,
+  "scripts": {
+    "dev": "bash ./dev.sh"
+  }
+}
