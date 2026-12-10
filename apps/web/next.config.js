@@ -91,6 +91,14 @@ const nextConfig = {
         source: '/lhrel/:path*',
         destination: 'https://eu.i.posthog.com/:path*',
       },
+      // SanX: on Vercel there is no nginx in front, so send lesson media to the
+      // API host (it checks membership, then redirects to a signed R2 link).
+      ...(process.env.VERCEL && process.env.LEARNHOUSE_INTERNAL_API_URL
+        ? [{
+            source: '/content/:path*',
+            destination: `${process.env.LEARNHOUSE_INTERNAL_API_URL.replace(/\/+$/, '')}/content/:path*`,
+          }]
+        : []),
     ]
   },
   async headers() {
@@ -279,11 +287,12 @@ const nextConfig = {
 }
 
 // Generate runtime config for development
-if (process.env.NODE_ENV === 'development') {
+// SanX: and on Vercel builds, which never run server-wrapper.js; the values come from the project's env vars.
+if (process.env.NODE_ENV === 'development' || process.env.VERCEL) {
   const runtimeConfig = {}
 
   Object.keys(process.env).forEach((key) => {
-    if (key.startsWith('NEXT_PUBLIC_')) {
+    if (key.startsWith('NEXT_PUBLIC_') || key === 'LEARNHOUSE_PLATFORM_URL') {
       runtimeConfig[key] = process.env[key]
     }
   })

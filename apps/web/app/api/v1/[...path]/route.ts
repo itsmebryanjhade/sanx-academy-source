@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getServerBackendUrl } from '@services/config/config'
 
 // Allow large file uploads (videos, SCORM packages up to 5GB) to pass through
-export const maxDuration = 3600 // 60 minutes
+// SanX: 300 s is Vercel Hobby's cap (a larger value fails the deploy); self-hosted Next ignores maxDuration.
+export const maxDuration = 300
 export const dynamic = 'force-dynamic'
 export const fetchCache = 'force-no-store'
 
